@@ -1,0 +1,329 @@
+/* Base reset and dark Anime Adventures lobby theme */
+:root {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.55;
+  color: #f1f5f9;
+  background-color: #0f172a;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: break-word;
+}
+
+/* Header */
+.site-header {
+  background-color: #1e293b;
+  color: #f8fafc;
+  padding: 2rem 1.25rem;
+  border-bottom: 4px solid #f59e0b;
+}
+
+.header-inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.site-header h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.site-header p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.96rem;
+}
+
+/* Main container and card */
+.container {
+  width: 100%;
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+  flex: 1;
+}
+
+.card {
+  background-color: #1e293b;
+  border: 1.5px solid #334155;
+  border-radius: 10px;
+  padding: 1.75rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.card h2 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.3rem;
+  color: #f8fafc;
+}
+
+.form-note {
+  margin: 0 0 1.25rem 0;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+.req {
+  color: #f87171;
+  font-weight: 700;
+}
+
+/* Form fields */
+.field-group {
+  margin-bottom: 1.25rem;
+}
+
+.field-group label,
+.role-fieldset legend {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  margin-bottom: 0.4rem;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #f8fafc;
+  background-color: #0f172a;
+  border: 1.5px solid #475569;
+  border-radius: 6px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.helper-text {
+  margin: 0.45rem 0 0 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+/* Visible cyan focus style for keyboard and click accessibility */
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+
+/* Radio buttons group */
+.role-fieldset {
+  border: none;
+  padding: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.radio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid #334155;
+  border-radius: 6px;
+  background-color: #0f172a;
+  color: #e2e8f0;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.radio-option:hover {
+  border-color: #38bdf8;
+  background-color: #172554;
+}
+
+.radio-option input[type="radio"] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #f59e0b;
+}
+
+.radio-option:has(input:checked) {
+  border-color: #f59e0b;
+  background-color: #292012;
+  color: #fef3c7;
+}
+
+.radio-option:focus-within {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.85rem 1.25rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #15803d;
+  border: 1.5px solid #22c55e;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.submit-btn:hover {
+  background-color: #166534;
+}
+
+.submit-btn:active {
+  background-color: #14532d;
+}
+
+/* Feedback messages (distinct error vs. success styles) */
+.feedback-box {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+}
+
+.feedback-error {
+  background-color: #2a1215;
+  border-color: #ef4444;
+  border-left: 5px solid #ef4444;
+  color: #fecaca;
+}
+
+.feedback-error h3 {
+  color: #fca5a5;
+}
+
+.feedback-success {
+  background-color: #0b291e;
+  border-color: #22c55e;
+  border-left: 5px solid #22c55e;
+  color: #dcfce7;
+}
+
+.feedback-success h3 {
+  color: #4ade80;
+}
+
+.feedback-box h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.feedback-box p {
+  margin: 0 0 0.5rem 0;
+}
+
+.feedback-box p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.summary-list li {
+  background-color: #0f172a;
+  border: 1px solid #166534;
+  color: #e2e8f0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.summary-list strong {
+  color: #86efac;
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding: 1.25rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  border-top: 1px solid #1e293b;
+  background-color: #0b1120;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  input,
+  select,
+  textarea,
+  .radio-option,
+  .submit-btn {
+    transition: none;
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 520px) {
+  .site-header {
+    padding: 1.5rem 1rem;
+  }
+
+  .site-header h1 {
+    font-size: 1.45rem;
+  }
+
+  .container {
+    margin: 1.25rem auto;
+    padding: 0 0.85rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+
+  .radio-grid {
+    grid-template-columns: 1fr;
+  }
+}

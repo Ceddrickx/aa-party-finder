@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime Adventures Party Finder</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>Anime Adventures Party Finder</h1>
+      <p>
+        Looking for teammates to grind events, portals, or stages? Fill out the form
+        below to post a squad request. Party sizes follow each game mode's in-game limit.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Post a Party Request</h2>
+      <p class="form-note">Fields marked with <span class="req" aria-hidden="true">*</span> are required.</p>
+
+      <form id="party-form">
+        <div class="field-group">
+          <label for="roblox-username">Roblox Username <span class="req" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="roblox-username"
+            name="robloxUsername"
+            placeholder="e.g. ShadowBlade99"
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="game-mode">Game Mode / Event <span class="req" aria-hidden="true">*</span></label>
+          <select id="game-mode" name="gameMode" required>
+            <option value="">-- Select a game mode --</option>
+            <option value="Summer Hunt">Summer Hunt (2 to 6 players)</option>
+            <option value="Sky / Secret Portals">Sky / Secret Portals (2 to 6 players)</option>
+            <option value="Misty Tower">Misty Tower (2 players max)</option>
+            <option value="Story Mode">Story Mode (2 to 4 players)</option>
+            <option value="Infinite Mode">Infinite Mode (2 to 4 players)</option>
+            <option value="Legend Stages">Legend Stages (2 to 4 players)</option>
+            <option value="Challenges / Infinity Mansion">Challenges / Infinity Mansion (2 to 4 players)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="party-size">Total Party Size <span class="req" aria-hidden="true">*</span></label>
+          <input
+            type="number"
+            id="party-size"
+            name="partySize"
+            placeholder="e.g. 4"
+            step="any"
+            aria-describedby="party-size-help"
+            required
+          >
+          <p id="party-size-help" class="helper-text">
+            Enter the total players for your run (minimum 2: Duo, Trio, Squad, up to the mode's max limit).
+          </p>
+        </div>
+
+        <fieldset class="field-group role-fieldset">
+          <legend>Preferred Role <span class="req" aria-hidden="true">*</span></legend>
+          <div class="radio-grid">
+            <label class="radio-option" for="role-dps">
+              <input type="radio" id="role-dps" name="preferredRole" value="DPS / Carry" required>
+              <span>DPS / Carry</span>
+            </label>
+            <label class="radio-option" for="role-buffer">
+              <input type="radio" id="role-buffer" name="preferredRole" value="Buffer / Support" required>
+              <span>Buffer / Support</span>
+            </label>
+            <label class="radio-option" for="role-stun">
+              <input type="radio" id="role-stun" name="preferredRole" value="Stun / Control" required>
+              <span>Stun / Control</span>
+            </label>
+            <label class="radio-option" for="role-flex">
+              <input type="radio" id="role-flex" name="preferredRole" value="Flex / Any" required>
+              <span>Flex / Any</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field-group">
+          <label for="run-notes">Run Notes / Server Info (Optional)</label>
+          <textarea
+            id="run-notes"
+            name="runNotes"
+            rows="3"
+            placeholder="Optional: Act number, weather preference, or private server instructions"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Post Party Request</button>
+      </form>
+    </section>
+
+    <section id="feedback-box" class="feedback-box" aria-live="polite" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Anime Adventures Party Finder &bull; Community Squad Request Page</p>
+  </footer>
+</body>
+</html>
