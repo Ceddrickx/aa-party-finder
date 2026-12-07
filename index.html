@@ -34,6 +34,7 @@
             name="robloxUsername"
             placeholder="e.g. ShadowBlade99"
             autocomplete="username"
+            maxlength="20"
             required
           >
         </div>
@@ -96,11 +97,17 @@
             id="run-notes"
             name="runNotes"
             rows="3"
+            maxlength="200"
+            aria-describedby="notes-help"
             placeholder="Optional: Act number, weather preference, or private server instructions"
           ></textarea>
+          <p id="notes-help" class="helper-text">Max 200 characters.</p>
         </div>
 
-        <button type="submit" class="submit-btn">Post Party Request</button>
+        <div class="form-actions">
+          <button type="submit" class="submit-btn">Post Party Request</button>
+          <button type="reset" class="reset-btn">Clear Form</button>
+        </div>
       </form>
     </section>
 
