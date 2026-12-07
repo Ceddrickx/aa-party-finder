@@ -1,4 +1,4 @@
-/* Base reset and dark Anime Adventures lobby theme */
+/* Basic reset and dark theme */
 :root {
   color-scheme: dark;
 }
@@ -127,7 +127,7 @@ textarea {
   color: #94a3b8;
 }
 
-/* Visible cyan focus style for keyboard and click accessibility */
+/* Cyan focus ring */
 input:focus,
 select:focus,
 textarea:focus,
@@ -214,7 +214,7 @@ button:focus-visible {
   background-color: #14532d;
 }
 
-/* Feedback messages (distinct error vs. success styles) */
+/* Error and confirmation banners */
 .feedback-box {
   margin-top: 1.5rem;
   padding: 1.25rem 1.35rem;
@@ -271,8 +271,7 @@ button:focus-visible {
   color: #e2e8f0;
   padding: 0.55rem 0.75rem;
   border-radius: 6px;
-  overflow-wrap: break-word;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .summary-list strong {
@@ -293,7 +292,7 @@ button:focus-visible {
   margin: 0;
 }
 
-/* Respect reduced motion preferences */
+/* Turn off transitions if reduced motion is on */
 @media (prefers-reduced-motion: reduce) {
   input,
   select,

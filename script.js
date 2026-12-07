@@ -1,10 +1,10 @@
 const partyForm = document.getElementById("party-form");
 const feedbackBox = document.getElementById("feedback-box");
 const usernameInput = document.getElementById("roblox-username");
-const gameModeSelect = document.getElementById("game-mode");
-const partySizeField = document.getElementById("party-size");
+const modeSelect = document.getElementById("game-mode");
+const sizeInput = document.getElementById("party-size");
 
-// Maximum allowed players per Anime Adventures game mode
+// Max players allowed per game mode
 const modeLimits = {
   "Summer Hunt": 6,
   "Sky / Secret Portals": 6,
@@ -24,21 +24,24 @@ function getPartyType(size, maxLimit) {
   return size + "-Player Party";
 }
 
+function getScrollBehavior() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth";
+}
+
 function clearInvalidStates() {
   usernameInput.removeAttribute("aria-invalid");
-  gameModeSelect.removeAttribute("aria-invalid");
-  partySizeField.removeAttribute("aria-invalid");
+  modeSelect.removeAttribute("aria-invalid");
+  sizeInput.removeAttribute("aria-invalid");
 }
 
 function showError(title, message, invalidField) {
   clearInvalidStates();
-  if (invalidField) {
-    invalidField.setAttribute("aria-invalid", "true");
-  }
 
   feedbackBox.hidden = false;
   feedbackBox.className = "feedback-box feedback-error";
-  feedbackBox.innerHTML = "";
+  feedbackBox.replaceChildren();
 
   const heading = document.createElement("h3");
   heading.textContent = title;
@@ -48,14 +51,20 @@ function showError(title, message, invalidField) {
 
   feedbackBox.appendChild(heading);
   feedbackBox.appendChild(text);
-  feedbackBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  if (invalidField) {
+    invalidField.setAttribute("aria-invalid", "true");
+    invalidField.focus({ preventScroll: true });
+  }
+
+  feedbackBox.scrollIntoView({ behavior: getScrollBehavior(), block: "nearest" });
 }
 
 function showConfirmation(details) {
   clearInvalidStates();
   feedbackBox.hidden = false;
   feedbackBox.className = "feedback-box feedback-success";
-  feedbackBox.innerHTML = "";
+  feedbackBox.replaceChildren();
 
   const heading = document.createElement("h3");
   heading.textContent = "Party Request Posted!";
@@ -93,11 +102,11 @@ function showConfirmation(details) {
   feedbackBox.appendChild(heading);
   feedbackBox.appendChild(intro);
   feedbackBox.appendChild(list);
-  feedbackBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  feedbackBox.scrollIntoView({ behavior: getScrollBehavior(), block: "nearest" });
 }
 
-// Clear field-level invalid marker as soon as the user updates an input
-[usernameInput, gameModeSelect, partySizeField].forEach((field) => {
+// Clear the invalid state once the user changes an input
+[usernameInput, modeSelect, sizeInput].forEach((field) => {
   field.addEventListener("input", () => field.removeAttribute("aria-invalid"));
   field.addEventListener("change", () => field.removeAttribute("aria-invalid"));
 });
@@ -106,8 +115,8 @@ partyForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
   const username = usernameInput.value.trim();
-  const gameMode = gameModeSelect.value;
-  const partySizeInput = partySizeField.value.trim();
+  const gameMode = modeSelect.value;
+  const sizeText = sizeInput.value.trim();
   const selectedRoleEl = document.querySelector('input[name="preferredRole"]:checked');
   const runNotes = document.getElementById("run-notes").value.trim();
 
@@ -124,29 +133,29 @@ partyForm.addEventListener("submit", function (event) {
     showError(
       "Select a Game Mode",
       "Please choose an Anime Adventures game mode before submitting your party request.",
-      gameModeSelect
+      modeSelect
     );
     return;
   }
 
-  const partySize = Number(partySizeInput);
+  const partySize = Number(sizeText);
   const maxAllowed = modeLimits[gameMode];
 
-  if (partySizeInput === "" || Number.isNaN(partySize) || !Number.isInteger(partySize)) {
+  if (sizeText === "" || Number.isNaN(partySize) || !Number.isSafeInteger(partySize)) {
     showError(
       "Whole Number Required",
       "Please enter a whole number for Total Party Size (for example: 2, 3, or 4).",
-      partySizeField
+      sizeInput
     );
     return;
   }
 
-  // Project-specific rule: party finder requires at least 2 players and respects each mode's max cap
+  // Party finder requires at least 2 players and stays within the selected mode limit
   if (partySize < 2) {
     showError(
       "Party Size Too Small",
       "A party request requires at least 2 players (Duo or larger). Update Total Party Size to 2 or more.",
-      partySizeField
+      sizeInput
     );
     return;
   }
@@ -159,12 +168,21 @@ partyForm.addEventListener("submit", function (event) {
     showError(
       "Party Limit Exceeded",
       `${gameMode} allows a maximum of ${maxAllowed} players in-game. Please change Total Party Size to ${rangeText}, or switch to a 6-player event mode like Summer Hunt.`,
-      partySizeField
+      sizeInput
     );
     return;
   }
 
-  const preferredRole = selectedRoleEl ? selectedRoleEl.value : "Flex / Any";
+  if (!selectedRoleEl) {
+    showError(
+      "Select a Preferred Role",
+      "Please choose a preferred role before posting your party request.",
+      document.getElementById("role-dps")
+    );
+    return;
+  }
+
+  const preferredRole = selectedRoleEl.value;
   const partyType = getPartyType(partySize, maxAllowed);
 
   showConfirmation({
